@@ -1,5 +1,9 @@
 name: Build and check
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -21,3 +25,17 @@ jobs:
         with:
           name: Kivora-x64
       - run: ./smoke.ps1
+  tag-preview:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'khodingtech/Kivora'
+    needs: smoke
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag verified preview once
+        run: |
+          if ! git ls-remote --exit-code --tags origin refs/tags/v0.1.0; then
+            git tag v0.1.0 "$GITHUB_SHA"
+            git push origin refs/tags/v0.1.0
+          fi

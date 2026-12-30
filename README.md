@@ -5,6 +5,12 @@
 
 Kivora turns a self-contained Windows app folder into an offline setup EXE. The builder carries its own native setup wizard. No runtime download, cloud service or subscription is required.
 
+[![Build and check](https://github.com/khodingtech/Kivora/actions/workflows/build.yml/badge.svg)](https://github.com/khodingtech/Kivora/actions/workflows/build.yml)
+
+## Get the preview
+
+Open [Build and check](https://github.com/khodingtech/Kivora/actions/workflows/build.yml), choose a successful main run, and download **Kivora-x64** under Artifacts while signed in. This is a preview. Windows packaging checks do not test interactive installation or removal.
+
 ## Build your first setup
 
 1. Extract the zip. Run **Kivora.exe** directly. **Kivora-Setup.exe** is optional and installs the builder itself for all users.
