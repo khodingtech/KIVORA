@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Tag verified preview once
         run: |
-          if ! git ls-remote --exit-code --tags origin refs/tags/v0.1.0; then
-            git tag v0.1.0 "$GITHUB_SHA"
-            git push origin refs/tags/v0.1.0
+          if ! git ls-remote --exit-code --tags origin refs/tags/v0.1.1; then
+            git tag v0.1.1 "$GITHUB_SHA"
+            git push origin refs/tags/v0.1.1
           fi

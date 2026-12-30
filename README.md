@@ -1,11 +1,19 @@
 <p align="center"><img src="logo.png" width="156" alt="Kivora folded K"></p>
 <h1 align="center">Kivora</h1>
 <p align="center"><strong>One release folder. One Windows installer.</strong><br>Khoding Technologies · South Africa</p>
-<p align="center"><img src="https://img.shields.io/badge/Windows-x64-8175FA"> <img src="https://img.shields.io/badge/native-C-54FAB7"> <img src="https://img.shields.io/badge/0.1.0-preview-110441"></p>
+<p align="center"><img src="https://img.shields.io/badge/Windows-x64-8175FA"> <img src="https://img.shields.io/badge/native-C-54FAB7"> <img src="https://img.shields.io/badge/0.1.1-preview-110441"></p>
 
 Kivora turns a self-contained Windows app folder into an offline setup EXE. The builder carries its own native setup wizard. No runtime download, cloud service or subscription is required.
 
 [![Build and check](https://github.com/khodingtech/Kivora/actions/workflows/build.yml/badge.svg)](https://github.com/khodingtech/Kivora/actions/workflows/build.yml)
+
+## Retro desktop · v0.1.1
+
+![Builder and setup layout rendered from retro.h with sample data](preview.svg)
+
+The lavender builder packages an app. Teal setup installs it. Pink marks removal. Use **Change** to switch folders before building. Tab cycles controls, Enter activates the focused action and Esc closes an idle window. Drag the coloured title bar to move the window. The moving blocks indicate activity only. Green signals success and pink signals a problem.
+
+This illustration uses the shared drawing code and sample data. Native fonts and controls may vary. The Windows file picker and confirmation dialogs keep their system appearance.
 
 ## Get the preview
 

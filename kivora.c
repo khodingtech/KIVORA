@@ -18,7 +18,7 @@ typedef struct {W rel[260];U size,dir;} Record;
 typedef struct {U raw,packed,crc;} Block;
 static Header app;
 static Path self,root,target,output,link1,link2,key;
-static I in,out,codec,window,primary,bar,caption,field,ver,instance,bg,mint,font,title,icon;
+static I in,out,codec,window,primary,field,ver,instance,bg,mint,font,title,icon;
 static U stub,bytes,busy,done,phase,removeMode,hash;
 static B raw[N],packed[N*2];
 static Record files[10000];
@@ -245,33 +245,42 @@ static I control(W *cls,W *text,U style,int x,int y,int w,int h,I id,I face){
  I c=CreateWindowExW(0,cls,text,0x50000000u|style,x,y,w,h,window,id,instance,0);
  SendMessageW(c,48,face,1);return c;
 }
+#include "winui.h"
 static I proc(I h,U m,I w,I l){
- if(m==0x138){SetTextColor(w,0xfbfaff);SetBkMode(w,1);return bg;}
+ if(m==15){paint(h);return 0;}
+ if(m==20)return 1;
+ if(m==43){drawButton((Draw*)l);return 1;}
+ if(m==0x133||m==0x138){SetTextColor(w,rgb(ink));SetBkColor(w,rgb(milk));return mint;}
+ if(m==513&&((U)l>>16)<42){ReleaseCapture();SendMessageW(h,161,2,0);return 0;}
  if(m==16){if(!busy)ExitProcess(done==2?1:0);return 0;}
- if(m==275){if(done)return 0;phase=(phase+1)%160;int x=phase<80?phase:160-phase;
- MoveWindow(bar,32+x*5,306,160,4,1);return 0;}
- if(m==273&&(w&65535)==1&&!busy){
+ if(m==275&&busy){phase=(phase+1)%24;int r[]={127,316,519,342};InvalidateRect(h,r,0);return 0;}
+ if(m==273&&(w&65535)==3){ShowWindow(h,6);return 0;}
+ if(m==273&&(w&65535)==2){SendMessageW(h,16,0,0);return 0;}
+ if(m==273&&((w&65535)==1||(w&65535)==4)&&!busy){
   if(done)ExitProcess(done==2?1:0);
-  if(!STUB&&!app.exe[0]){
+  if(!STUB&&(!app.exe[0]||(w&65535)==4)){
    Path path={0};
    Dialog d={0};d.size=sizeof d;d.owner=h;d.filter=L"Application (*.exe)\0*.exe\0";d.file=path;d.capacity=260;d.flags=0x180c;
    if(!GetOpenFileNameW(&d))return 0;
    if(!selectExe(path)){MessageBoxW(h,L"Choose a release EXE inside a short folder path.",L"Kivora",16);return 0;}
-   SetWindowTextW(field,app.name);SetWindowTextW(caption,root);SetWindowTextW(primary,L"Build installer");
+   SetWindowTextW(field,app.name);copy(note,root);ShowWindow(choose,5);refresh();SetWindowTextW(primary,L"Build installer");
    return 0;
   }
   if(!STUB){
    GetWindowTextW(field,app.name,64);GetWindowTextW(ver,app.version,32);
+   if(!clean(app.name)||!clean(app.version)){copy(note,L"Enter a valid app name and version.");refresh();return 0;}
    Path msg;copy(msg,L"Include ALL files in this folder and its subfolders?\n");add(msg,root);
    if(MessageBoxW(h,msg,L"Confirm release folder",0x124)!=6)return 0;
   }
   busy=1;EnableWindow(primary,0);
-  SetWindowTextW(caption,STUB?(removeMode?L"Removing files...":L"Installing files..."):L"Compressing files...");
-  pump();
+  if(!STUB){EnableWindow(choose,0);SendMessageW(field,207,1,0);SendMessageW(ver,207,1,0);}
+  SetWindowTextW(primary,L"Working...");
+  copy(note,STUB?(removeMode?L"Removing files...":L"Installing files..."):L"Compressing files...");
+  refresh();pump();
   int ok=STUB?(removeMode?uninstall():install()):build();
   done=ok?1:2;
-  SetWindowTextW(caption,ok?(STUB?(removeMode?L"Removed. Restart Windows to finish cleanup.":L"Installed. Open the app from Start or your desktop."):output):L"Failed. Check folder permissions, existing files or a damaged package.");
-  SetWindowTextW(primary,L"Close");EnableWindow(primary,1);busy=0;return 0;
+  copy(note,ok?(STUB?(removeMode?L"Removed. Restart Windows to finish cleanup.":L"Installed. Open the app from Start or your desktop."):output):L"Check existing files, permissions and package integrity.");
+  SetWindowTextW(primary,L"Close");EnableWindow(primary,1);busy=0;SetFocus(primary);refresh();return 0;
  }
  return DefWindowProcW(h,m,w,l);
 }
@@ -299,25 +308,34 @@ static int start(){
    copy(app.name,argv[2]);copy(app.version,argv[3]);ExitProcess(build()?0:1);
   }
  }
- instance=GetModuleHandleW(0);bg=CreateSolidBrush(0x410411);mint=CreateSolidBrush(0xb7fa54);
- icon=LoadImageW(instance,1,1,72,72,0);
+ instance=GetModuleHandleW(0);bg=CreateSolidBrush(rgb(paper));mint=CreateSolidBrush(rgb(milk));
+ icon=LoadImageW(instance,1,1,32,32,0);
  I wc[]={0,(I)proc,0,instance,icon,LoadCursorW(0,32512),bg,0,(I)L"Kivora"};
  CHECK(RegisterClassW(wc));
- wc[1]=(I)DefWindowProcW;wc[6]=mint;wc[8]=(I)L"Pulse";CHECK(RegisterClassW(wc));
- window=CreateWindowExW(0,L"Kivora",STUB?L"Kivora  /  Setup":L"Kivora  /  Builder",0xca0000,((int)GetSystemMetrics(0)-640)/2,((int)GetSystemMetrics(1)-460)/2,640,460,0,0,instance,0);
+ title=face(30,700);font=face(18,600);soft=face(16,400);
+ mono=CreateFontW(-18,0,0,0,700,0,0,0,1,0,0,5,0,L"Consolas");
+ small=CreateFontW(-15,0,0,0,700,0,0,0,1,0,0,5,0,L"Consolas");
+ window=CreateWindowExW(0x40000,L"Kivora",STUB?(removeMode?L"Kivora / Uninstaller":L"Kivora / Setup"):L"Kivora / Builder",0x82000000u,((int)GetSystemMetrics(0)-640)/2,((int)GetSystemMetrics(1)-460)/2,640,460,0,0,instance,0);
  CHECK(window);
- title=face(30,650);font=face(17,400);
- I badge=control(L"STATIC",L"",3,30,20,72,72,0,font);SendMessageW(badge,0x170,icon,0);
- control(L"STATIC",L"K I V O R A     /     KHODING TECHNOLOGIES",0,124,45,460,32,0,face(15,600));
- control(L"STATIC",STUB?(removeMode?L"Remove application":L"Install application"):L"Build a Windows installer",0,32,108,560,44,0,title);
- field=control(STUB?L"STATIC":L"EDIT",STUB?app.name:L"Application name",STUB?0:0x800080,32,170,396,30,0,font);
- ver=control(STUB?L"STATIC":L"EDIT",app.version,STUB?0:0x800080,444,170,145,30,0,font);
- caption=control(L"STATIC",STUB?root:L"Select the main EXE in a dedicated release folder. All files inside will be included.",0x80,32,220,560,70,0,font);
- bar=control(L"Pulse",L"",0,32,306,160,4,0,font);
- control(L"STATIC",STUB?L"All users   /   Start menu + Desktop":L"Windows x64   /   Offline",0,32,355,340,32,0,font);
- primary=control(L"BUTTON",STUB?(removeMode?L"Uninstall":L"Install"):L"Select EXE...",1,398,340,194,52,1,face(18,600));
- ShowWindow(window,5);SetTimer(window,1,25,0);
- I msg[8];while((int)GetMessageW(msg,0,0,0)>0){TranslateMessage(msg);DispatchMessageW(msg);}
+ copy(note,STUB?root:L"Select the main EXE in your release folder.");
+ if(!STUB){
+  field=control(L"EDIT",L"",0x10080,40,175,380,24,11,font);
+  ver=control(L"EDIT",app.version,0x10080,467,175,132,24,12,font);
+  SendMessageW(field,197,63,0);SendMessageW(ver,197,31,0);
+  choose=control(L"BUTTON",L"Change",0x1000b,313,388,105,47,4,font);
+  ShowWindow(choose,0);
+ }
+ primary=control(L"BUTTON",STUB?(removeMode?L"Uninstall":L"Install"):L"Select EXE...",0x1000b,434,388,178,47,1,font);
+ minKey=control(L"BUTTON",L"-",0x1000b,551,6,34,30,3,font);
+ exitKey=control(L"BUTTON",L"X",0x1000b,594,6,34,30,2,font);
+ CHECK(primary&&minKey&&exitKey&&(STUB||(field&&ver&&choose)));
+ ShowWindow(window,5);SetFocus(primary);SetTimer(window,1,90,0);
+ I msg[8];while((int)GetMessageW(msg,0,0,0)>0){
+  if((U)msg[1]==256&&msg[2]==13){
+   I focus=GetFocus();SendMessageW(window,273,focus==choose?4:focus==minKey?3:focus==exitKey?2:1,0);continue;
+  }
+  if(!IsDialogMessageW(window,msg)){TranslateMessage(msg);DispatchMessageW(msg);}
+ }
  return 1;
 }
 void entry(){

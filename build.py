@@ -4,8 +4,8 @@ import subprocess as sp,struct as s
 def run(cmd): sp.run(cmd.split(),check=True)
 apis={
 'kernel32':'ExitProcess GetModuleHandleW GetModuleFileNameW CreateFileW ReadFile WriteFile GetFileSizeEx SetFilePointerEx CloseHandle FindFirstFileW FindNextFileW FindClose GetLastError CreateDirectoryW DeleteFileW RemoveDirectoryW MoveFileExW GetFileAttributesW lstrlenW lstrcpyW lstrcatW lstrcmpiW GetCommandLineW FlushFileBuffers',
-'user32':'MessageBoxW CreateWindowExW RegisterClassW GetMessageW TranslateMessage DispatchMessageW DefWindowProcW ShowWindow SendMessageW LoadImageW LoadCursorW SetWindowTextW GetWindowTextW SetTextColor SetBkMode SetTimer MoveWindow GetSystemMetrics PeekMessageW EnableWindow',
-'gdi32':'CreateFontW CreateSolidBrush',
+'user32':'BeginPaint EndPaint InvalidateRect UpdateWindow FillRect DrawTextW SetFocus IsDialogMessageW ReleaseCapture GetFocus MessageBoxW CreateWindowExW RegisterClassW GetMessageW TranslateMessage DispatchMessageW DefWindowProcW ShowWindow SendMessageW LoadImageW LoadCursorW SetWindowTextW GetWindowTextW SetTextColor SetBkMode SetTimer MoveWindow GetSystemMetrics PeekMessageW EnableWindow',
+'gdi32':'SetDCBrushColor GetStockObject SelectObject SetBkColor CreateFontW CreateSolidBrush',
 'shell32':'SHGetFolderPathW CommandLineToArgvW',
 'comdlg32':'GetOpenFileNameW',
 'ole32':'CoInitialize CoCreateInstance',

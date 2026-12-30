@@ -14,3 +14,7 @@ for p,level in [(b[:-8-n],b'asInvoker'),(b[-8-n:-8],b'requireAdministrator')]:
  assert p[:2]==b'MZ' and p[pe:pe+6]==b'PE\0\0d\x86' and level in p and b'\x89PNG' in p
 print('PASS: x64 builder, embedded stub, icons and manifests')
 PY
+gcc -Wall -Werror preview.c -o out/preview
+out/preview > out/render.svg
+cmp preview.svg out/render.svg
+echo 'PASS: shared builder and installer preview'
