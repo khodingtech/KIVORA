@@ -1,0 +1,23 @@
+name: Build and check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash check.sh && python3 sample.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kivora-x64
+          path: Kivora*.exe
+  smoke:
+    needs: compile
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Kivora-x64
+      - run: ./smoke.ps1

@@ -1,2 +1,37 @@
-# Kivora
-Window Software Installer 
+<p align="center"><img src="logo.png" width="156" alt="Kivora folded K"></p>
+<h1 align="center">Kivora</h1>
+<p align="center"><strong>One release folder. One Windows installer.</strong><br>Khoding Technologies · South Africa</p>
+<p align="center"><img src="https://img.shields.io/badge/Windows-x64-8175FA"> <img src="https://img.shields.io/badge/native-C-54FAB7"> <img src="https://img.shields.io/badge/0.1.0-preview-110441"></p>
+
+Kivora turns a self-contained Windows app folder into an offline setup EXE. The builder carries its own native setup wizard. No runtime download, cloud service or subscription is required.
+
+## Build your first setup
+
+1. Extract the zip. Run **Kivora.exe** directly. **Kivora-Setup.exe** is optional and installs the builder itself for all users.
+2. Put your app and its dependencies in a clean release folder such as C:\Build\Zenith. Remove secrets, source files and unrelated data. Everything inside, including hidden files, will be packaged.
+3. Click **Select EXE** and choose the main program at the top of that folder. Edit the application name and version, then click **Build installer**.
+4. Find **C:\Build\Zenith-Setup.exe** beside the folder. Existing outputs are never replaced. Test it in a disposable Windows environment before distribution.
+
+### PowerShell
+
+    Start-Process .\Kivora.exe -ArgumentList '"C:\Build\Zenith\Zenith.exe" "Zenith Studio" 1.0.0' -Wait -PassThru
+
+Exit code 0 means success in CLI mode. Use an absolute local drive path. The three arguments are required together. The folder name controls the output filename.
+
+## What setup changes
+
+The wizard requests administrator access and installs into a new folder under Program Files. It creates common Desktop and Start menu shortcuts and registers an uninstaller under HKLM. Open Windows Settings → Apps → Installed apps to remove the app. Close it first. Files added under new names are retained. Files matching installed names are removed even if edited. Restart to finish deleting the running uninstaller. Remove a previous installation and restart before reinstalling.
+
+## Preview limits
+
+Unsigned experimental binaries. Only use trusted inputs. Checksums detect accidental corruption and do not authenticate a publisher. Test in a VM. The Windows smoke test covers packaging only. Verify elevation, shortcut launch, removal and reboot manually. No upgrade engine, signing support, script configuration, custom registry actions or destination picker yet. Keep paths under 258 characters, use fewer than 32 nested folders and at most 10,000 entries. Output must be below 4 GiB. Avoid links, reserved Windows names, and the filename KivoraRemove.exe. The animated line indicates activity, not percent complete.
+
+## Engineering
+
+Run **bash check.sh** and **python3 sample.py** from x86-64 Linux with GCC 12–14, GNU binutils with i386pep and Python 3. Build.py generates import libraries from system API names, links Windows GUI binaries and writes icon and UAC resources. The builder embeds the admin stub. Native Windows LZMS compression operates in 1 MiB blocks with a stored fallback. Each file or directory has a fixed UTF-16 record. A footer holds app metadata, record count, checksum, stub length and mode. The sample uses stored blocks. Run **smoke.ps1** on Windows x64 after building.
+
+## Identity
+
+Midnight #110441 · Mint #54FAB7 · Periwinkle #8175FA. The folded K frames a downward arrow. Use logo.png for the project profile and icon.png for the executable.
+
+Topics: windows, installer, win32, packaging, c, setup, lzms, khoding-technologies
