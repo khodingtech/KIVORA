@@ -1,60 +1,57 @@
 <p align="center"><img src="logo.png" width="156" alt="Kivora retro folder"></p>
 <h1 align="center">Kivora</h1>
 <p align="center"><strong>One release folder. One Windows installer.</strong><br>Khoding Technologies · South Africa</p>
-<p align="center"><img src="https://img.shields.io/badge/Windows-x64-BAA1EF"> <img src="https://img.shields.io/badge/native-C-62D8CE"> <img src="https://img.shields.io/badge/0.1.1-preview-251E32"></p>
+<p align="center"><img src="https://img.shields.io/badge/Windows-x64-BAA1EF"> <img src="https://img.shields.io/badge/native-C-62D8CE"> <img src="https://img.shields.io/badge/0.1.3-licensing-251E32"></p>
 
 Kivora turns a self-contained Windows app folder into an offline setup EXE. The builder carries its own native setup wizard. No runtime download, cloud service or subscription is required.
 
 [![Build and check](https://github.com/khodingtech/Kivora/actions/workflows/build.yml/badge.svg)](https://github.com/khodingtech/Kivora/actions/workflows/build.yml)
 
-## Retro desktop · v0.1.1
+## Studio 0.1.3 · Offline licensing
 
-![Builder and setup layout rendered from retro.h with sample data](preview.svg)
+[Download for Windows x64](https://github.com/khodingtech/Kivora/releases/download/v0.1.3/Kivora-v0.1.3-x64.zip) · [Release notes](https://github.com/khodingtech/Kivora/releases/tag/v0.1.3) · [MIT licence](LICENSE)
 
-The lavender builder packages an app. Teal setup installs it. Pink marks removal. Use **Change** to switch folders before building. Tab cycles controls, Enter activates the focused action and Esc closes an idle window. Drag the coloured title bar to move the window. The moving blocks indicate activity only. Green signals success and pink signals a problem.
+Issue signed serials for trials, fixed terms or lifetime access. The launcher checks activation offline. Integrate the application check to cover direct EXE launches. [Read the licensing guide](LICENSING.md).
 
-This illustration uses the shared drawing code and sample data. Native fonts and controls may vary. The Windows file picker and confirmation dialogs keep their system appearance.
+![Studio licence editor layout preview with sample data](preview.svg)
 
-## Version history
+## Start here
 
-These are retrospective project dates. Both unsigned previews are for Windows x64. The GitHub Releases include SHA-256 checksums.
+Extract the ZIP. Open **Kivora.exe** directly to run Studio without installing it. **Kivora-Setup.exe** is optional. It installs the same builder for all users under Program Files and requires administrator access. This unsigned development build has not been executed on a Windows desktop here. Use an isolated Windows test machine before distributing anything. Do not disable Windows protections.
 
-- **V0.1.0 (25/12/25)** — Native Windows builder and offline installer. [GitHub Release](https://github.com/khodingtech/Kivora/releases/tag/v0.1.0) · [ZIP](downloads/Kivora-v0.1.0.zip) · [SHA-256](downloads/Kivora-v0.1.0.zip.sha256)
-- **V0.1.1 (30/12/25)** — Retro desktop interface and new folder icon. [GitHub Release](https://github.com/khodingtech/Kivora/releases/tag/v0.1.1) · [ZIP](downloads/Kivora-v0.1.1.zip) · [SHA-256](downloads/Kivora-v0.1.1.zip.sha256)
+1. Put the app and everything it needs in its own local folder, for example C:\Build\Zenith. Keep secrets, personal files and prior installers outside. Hidden files are included.
+2. Choose EXE or drop the primary executable on the studio. Set the name, version, publisher and output. Use a fresh filename outside the source directory. Existing files are protected.
+3. On Files, list excluded names or suffix patterns separated by semicolons, such as .git;.env;*.pdb. Rescan to inspect the included paths. A top-level folder named Extras becomes optional for the recipient.
+4. On Designer, choose a colour preset and enter a short welcome. Load a 128 × 128 PNG of at most 65,536 bytes to replace the generated application's setup icon. Use Reset app logo to return to the Kivora icon. The credit switch only changes the footer.
+5. Under Options select the app folder name within Program Files, default shortcuts and compression. Paste up to 2,047 UTF-16 units of licence terms to require explicit acceptance. Empty terms skip this screen.
+6. Select Preview to inspect the wizard without installing. Exit preview returns to Designer. Preview selections do not change the project.
+7. Save project and select Build installer. Inspect the package confirmation. A successful build shows the path. Verify the file before sharing it.
 
-[GitHub releases](https://github.com/khodingtech/Kivora/releases)
+## Projects and command line
 
-## Get the preview
+Both .kiv and .kvs use UTF-8 key=value data. Start from Example.kvs, setting source first after KIVORA=13. Use absolute local Windows paths. Unknown keys fail validation. These files cannot execute arbitrary scripts. In terms, \n encodes a line break and \\ encodes a backslash.
 
-Open [GitHub Releases](https://github.com/khodingtech/Kivora/releases) and download the Windows ZIP for your version. Interactive installation and removal still require Windows testing.
+Themes 0–6 are Classic, Retro, Modern, Fluent, Arcade, Corporate and Custom. They change colours on a shared layout. Custom accent accepts a decimal RGB value. Compression 5 uses Windows LZMS, 4 uses XPRESS Huffman and 0 stores data. Compressed blocks fall back to Store if they would grow.
 
-## Build your first setup
+    Kivora.exe "C:\Projects\Zenith.kiv"
+    Kivora.exe /build "C:\Projects\Zenith.kvs"
+    Kivora.exe "C:\Build\Zenith\Zenith.exe" "Zenith Studio" 1.0.0
+    Kivora.exe /verify "C:\Build\Zenith-Setup.exe"
 
-1. Extract the zip. Run **Kivora.exe** directly. **Kivora-Setup.exe** is optional and installs the builder itself for all users.
-2. Put your app and its dependencies in a clean release folder such as C:\Build\Zenith. Remove secrets, source files and unrelated data. Everything inside, including hidden files, will be packaged.
-3. Click **Select EXE** and choose the main program at the top of that folder. Edit the application name and version, then click **Build installer**.
-4. Find **C:\Build\Zenith-Setup.exe** beside the folder. Existing outputs are never replaced. Test it in a disposable Windows environment before distribution.
+For automation wait for the GUI process to finish. Exit code 0 means success and 1 means failure. Verification reads all records and checks their SHA-256 values without installing. Hashes detect corruption, but cannot authenticate the publisher. Generated setup accepts /silent only when no terms need acceptance. UAC still applies.
 
-### PowerShell
+Save As duplicates a project. The previous save is copied to .bak. Rename a copy to .kiv to open it. Recent opens the last saved project. Recover opens the last autosaved working copy. Autosave runs every 30 seconds in the workspace and before preview and build. %LOCALAPPDATA%\KivoraStudio holds recovery.kiv, recent.txt and history.txt. They may contain local paths. The log viewer reads short logs, and longer logs can be opened in a text editor.
 
-    Start-Process .\Kivora.exe -ArgumentList '"C:\Build\Zenith\Zenith.exe" "Zenith Studio" 1.0.0' -Wait -PassThru
+## Maintenance and limits
 
-Exit code 0 means success in CLI mode. Use an absolute local drive path. The three arguments are required together. The folder name controls the output filename.
+Reopen the same installer to restore missing files to an intact matching installation. Close the app before removal through Installed apps. Files with changed contents and new files are preserved. The running uninstaller is scheduled for deletion after restart. A retained folder or existing installation blocks replacement. Preserve any personal data and choose a clean location for a new version. Do not use this to upgrade another installation in place.
 
-## What setup changes
+The package is one local source tree, up to 10,000 entries, under 32 levels, with ordinary Windows paths under 258 characters. Links and junctions are unsupported. The app executable name is limited to 63 characters. Reserve KivoraRemove.exe for the uninstaller. Total output must be smaller than 4 GiB. Install location is a single folder in Program Files. The 0.1.3 format is independent of legacy setup files. Use an older version's own uninstaller for old installations.
 
-The wizard requests administrator access and installs into a new folder under Program Files. It creates common Desktop and Start menu shortcuts and registers an uninstaller under HKLM. Open Windows Settings → Apps → Installed apps to remove the app. Close it first. Files added under new names are retained. Files matching installed names are removed even if edited. Restart to finish deleting the running uninstaller. Remove a previous installation and restart before reinstalling.
+Pause and cancel apply during transfer. Cancellation and handled failures attempt cleanup of newly created files. Power-loss recovery, in-place upgrades, Authenticode signing, translations, custom wizard page ordering, multiple source roots, automatic dependency discovery, Zstandard and LZMA2 are not included. Presets share a layout. No SALT, paid services or network are required.
 
-## Preview limits
+## Verification
 
-Unsigned experimental binaries. Only use trusted inputs. Checksums detect accidental corruption and do not authenticate a publisher. Test in a VM. The Windows smoke test covers packaging only. Verify elevation, shortcut launch, removal and reboot manually. No upgrade engine, signing support, script configuration, custom registry actions or destination picker yet. Keep paths under 258 characters, use fewer than 32 nested folders and at most 10,000 entries. Output must be below 4 GiB. Avoid links, reserved Windows names, and the filename KivoraRemove.exe. The animated line indicates activity, not percent complete.
+Local checks use Windows x64 cross-compilation and Linux host tests with file and API adapters. The test package uses Store. Windows-Check.ps1 is an optional non-installing check for Windows. It tests all three modes, verification and overwrite refusal. A successful packaging test does not verify UAC, the graphical wizard, shortcut creation, registry entries or reboot cleanup.
 
-## Engineering
-
-Run **bash check.sh** and **python3 sample.py** from x86-64 Linux with GCC 12–14, GNU binutils with i386pep and Python 3. Build.py generates import libraries from system API names, links Windows GUI binaries and writes icon and UAC resources. The builder embeds the admin stub. Native Windows LZMS compression operates in 1 MiB blocks with a stored fallback. Each file or directory has a fixed UTF-16 record. A footer holds app metadata, record count, checksum, stub length and mode. The sample uses stored blocks. Run **smoke.ps1** on Windows x64 after building.
-
-## Identity
-
-The Kivora folder pairs a bold K with a download arrow. The desktop palette uses plum ink #251E32, cream #FFF2CE, gold #FFCF57, lavender #BAA1EF and aqua #62D8CE. Use [Kivora.ico](Kivora.ico) for Windows shortcuts. The builder, generated installers and removal wizard share the same icon resource.
-
-Topics: windows, installer, win32, packaging, c, setup, lzms, khoding-technologies
+To rebuild from the source archive on x86-64 Debian 13 install GCC 14, GNU binutils with i386pep support, libc6-dev, libssl-dev and Python 3. Run bash check.sh. OpenSSL is used by the Linux test harness only. Windows uses CNG. Run bash render.sh with Inkscape to regenerate the layout illustration. Run tests only in a fresh, dedicated workspace. No Git remote, publishing scripts or release workflows are required.
