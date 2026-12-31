@@ -1,59 +1,52 @@
-name: Publish Kivora previews
+name: Kivora release
 on:
   push:
-    branches: [main]
-    paths: [.github/workflows/publish.yml]
+    branches: [release/v0.1.0, release/v0.1.1]
   workflow_dispatch:
 permissions:
   contents: read
-concurrency: kivora-preview-publication
 jobs:
-  publish:
-    if: github.repository == 'khodingtech/Kivora' && github.ref == 'refs/heads/main'
+  release:
+    if: github.repository == 'khodingtech/Kivora' && startsWith(github.ref, 'refs/heads/release/')
     runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
           persist-credentials: false
-      - name: Build and check both pinned versions
+      - name: Rebuild and test this release snapshot
         run: |
-          set -euo pipefail
-          for item in v0.1.0:bb578133bf6e2c93a2779cfc7ab2bf6b36c9a304 v0.1.1:b16f60777d63f85235e3e42614c4d1a8b4c91901; do
-            tag=${item%:*}
-            sha=${item#*:}
-            mkdir "$tag"
-            git archive "$sha" | tar -x -C "$tag"
-          done
           docker run --rm -v "$PWD:/src" -w /src debian:trixie-slim bash -ec '
             apt-get update -qq
             apt-get install -y -qq gcc libc6-dev binutils python3
-            for tag in v0.1.0 v0.1.1; do
-              (cd "$tag" && bash check.sh && python3 sample.py && sha256sum *.exe > SHA256SUMS.txt)
-            done'
-          for tag in v0.1.0 v0.1.1; do
-            (cd "$tag" && zip "../Kivora-$tag.zip" Kivora.exe Kivora-Setup.exe README.md logo.png SHA256SUMS.txt $(ls Kivora.ico preview.svg 2>/dev/null || true))
-            sha256sum "Kivora-$tag.zip" > "Kivora-$tag.zip.sha256"
-          done
-      - name: Publish in version order
+            bash check.sh
+            python3 sample.py'
+      - name: Publish and verify assets
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          publish() {
-            local tag="$1" date="$2" sha="$3" note="$4"
-            if gh release view "$tag" >/dev/null 2>&1; then
-              test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha)" = "$sha"
-              return
-            fi
-            if git rev-parse --verify --quiet "refs/tags/$tag" >/dev/null; then
-              test "$(git rev-list -1 "$tag")" = "$sha"
-            fi
-            gh release create "$tag" --target "$sha" --prerelease --title "V${tag#v} ($date)" --notes "$note
+          tag=${GITHUB_REF_NAME#release/}
+          case "$tag" in
+            v0.1.0) date=25/12/25; note="Original Edition. Build standalone Windows installers with offline compression, desktop shortcuts and an uninstaller." ;;
+            v0.1.1) date=30/12/25; note="Retro Edition. New folder logo, pastel windows, keyboard controls and animated file transfers." ;;
+            *) exit 1 ;;
+          esac
+          file=Kivora-$tag.zip
+          sha256sum Kivora.exe Kivora-Setup.exe > SHA256SUMS.txt
+          zip "$file" Kivora.exe Kivora-Setup.exe SHA256SUMS.txt README.md logo.png
+          sha256sum "$file" > "$file.sha256"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title "V${tag#v} ($date)" --notes "$note
 
-          Project date $date. Published retrospectively. Unsigned Windows x64 preview. Interactive installation and removal still require Windows verification." "Kivora-$tag.zip" "Kivora-$tag.zip.sha256"
-          }
-          publish v0.1.0 25/12/25 bb578133bf6e2c93a2779cfc7ab2bf6b36c9a304 'First native builder, standalone setup, offline compression, shortcuts and removal.'
-          publish v0.1.1 30/12/25 b16f60777d63f85235e3e42614c4d1a8b4c91901 'Retro desktop edition with a new folder logo, pastel windows and animated transfer blocks.'
+          Project date $date. Published retrospectively as an unsigned Windows x64 preview. Interactive installation and removal still need Windows verification." "$file" "$file.sha256"
+          fi
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha)" = "$GITHUB_SHA"
+          gh release download "$tag" --dir verified --pattern "$file*"
+          cd verified
+          sha256sum -c "$file.sha256"
+          unzip "$file"
+          sha256sum -c SHA256SUMS.txt
+          cmp Kivora.exe ../Kivora.exe
+          cmp Kivora-Setup.exe ../Kivora-Setup.exe

@@ -17,16 +17,16 @@ This illustration uses the shared drawing code and sample data. Native fonts and
 
 ## Version history
 
-These are retrospective project dates. Both downloads are unsigned Windows x64 previews. Each ZIP includes the portable builder, optional installer and executable checksums.
+These are retrospective project dates. Both unsigned previews are for Windows x64. The GitHub Releases include SHA-256 checksums.
 
-- **V0.1.0 (25/12/25)** — Native Windows builder and offline installer. [Download ZIP](https://github.com/khodingtech/Kivora/raw/refs/heads/main/downloads/Kivora-v0.1.0.zip) · [SHA-256](downloads/Kivora-v0.1.0.zip.sha256)
-- **V0.1.1 (30/12/25)** — Retro desktop interface and new folder icon. [Download ZIP](https://github.com/khodingtech/Kivora/raw/refs/heads/main/downloads/Kivora-v0.1.1.zip) · [SHA-256](downloads/Kivora-v0.1.1.zip.sha256)
+- **V0.1.0 (25/12/25)** — Native Windows builder and offline installer. [GitHub Release](https://github.com/khodingtech/Kivora/releases/tag/v0.1.0) · [ZIP](downloads/Kivora-v0.1.0.zip) · [SHA-256](downloads/Kivora-v0.1.0.zip.sha256)
+- **V0.1.1 (30/12/25)** — Retro desktop interface and new folder icon. [GitHub Release](https://github.com/khodingtech/Kivora/releases/tag/v0.1.1) · [ZIP](downloads/Kivora-v0.1.1.zip) · [SHA-256](downloads/Kivora-v0.1.1.zip.sha256)
 
 [GitHub releases](https://github.com/khodingtech/Kivora/releases)
 
 ## Get the preview
 
-Open [Build and check](https://github.com/khodingtech/Kivora/actions/workflows/build.yml), choose a successful main run, and download **Kivora-x64** under Artifacts while signed in. This is a preview. Windows packaging checks do not test interactive installation or removal.
+Open [GitHub Releases](https://github.com/khodingtech/Kivora/releases) and download the Windows ZIP for your version. Interactive installation and removal still require Windows testing.
 
 ## Build your first setup
 
