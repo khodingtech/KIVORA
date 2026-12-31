@@ -4,8 +4,8 @@ import subprocess as sp,struct as s
 def run(cmd): sp.run(cmd.split(),check=True)
 apis={
 'kernel32':'GetSystemTimeAsFileTime FileTimeToSystemTime SystemTimeToFileTime GetFileSize GetDiskFreeSpaceExW GetTickCount64 Sleep GetFullPathNameW GetFileAttributesExW GetEnvironmentVariableW WideCharToMultiByte MultiByteToWideChar CopyFileW SetEndOfFile GetLocalTime ExitProcess GetModuleHandleW GetModuleFileNameW CreateFileW ReadFile WriteFile GetFileSizeEx SetFilePointerEx CloseHandle FindFirstFileW FindNextFileW FindClose GetLastError CreateDirectoryW DeleteFileW RemoveDirectoryW MoveFileExW GetFileAttributesW lstrlenW lstrcpyW lstrcatW lstrcmpiW GetCommandLineW FlushFileBuffers',
-'user32':'CreateIconFromResourceEx DestroyIcon WaitMessage DestroyWindow SetWindowPos LoadIconW DrawIconEx BeginPaint EndPaint InvalidateRect UpdateWindow FillRect DrawTextW SetFocus IsDialogMessageW ReleaseCapture GetFocus MessageBoxW CreateWindowExW RegisterClassW GetMessageW TranslateMessage DispatchMessageW DefWindowProcW ShowWindow SendMessageW LoadImageW LoadCursorW SetWindowTextW GetWindowTextW SetTextColor SetBkMode SetTimer MoveWindow GetSystemMetrics PeekMessageW EnableWindow',
-'gdi32':'SetDCBrushColor GetStockObject SelectObject SetBkColor CreateFontW CreateSolidBrush',
+'user32':'CreateIconFromResourceEx DestroyIcon WaitMessage DestroyWindow SetWindowPos LoadIconW DrawIconEx BeginPaint EndPaint InvalidateRect UpdateWindow FillRect DrawTextW SetFocus IsDialogMessageW ReleaseCapture GetFocus MessageBoxW CreateWindowExW RegisterClassW GetMessageW TranslateMessage DispatchMessageW DefWindowProcW ShowWindow SendMessageW LoadImageW LoadCursorW SetWindowTextW GetWindowTextW SetTimer MoveWindow GetSystemMetrics PeekMessageW EnableWindow',
+'gdi32':'SetTextColor SetBkMode SetDCBrushColor GetStockObject SelectObject SetBkColor CreateFontW CreateSolidBrush',
 'shell32':'ShellExecuteW DragAcceptFiles DragQueryFileW DragFinish SHGetFolderPathW CommandLineToArgvW',
 'comdlg32':'GetSaveFileNameW GetOpenFileNameW',
 'ole32':'CoInitialize CoCreateInstance',
