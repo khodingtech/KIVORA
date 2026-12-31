@@ -17,10 +17,10 @@ This illustration uses the shared drawing code and sample data. Native fonts and
 
 ## Version history
 
-Project dates are retrospective. GitHub records publication times separately.
+These are retrospective project dates. Both downloads are unsigned Windows x64 previews. Each ZIP includes the portable builder, optional installer and executable checksums.
 
-- **V0.1.0 (25/12/25)** — Native Windows builder and offline installer.
-- **V0.1.1 (30/12/25)** — Retro desktop interface and new folder icon.
+- **V0.1.0 (25/12/25)** — Native Windows builder and offline installer. [Download ZIP](https://github.com/khodingtech/Kivora/raw/refs/heads/main/downloads/Kivora-v0.1.0.zip) · [SHA-256](downloads/Kivora-v0.1.0.zip.sha256)
+- **V0.1.1 (30/12/25)** — Retro desktop interface and new folder icon. [Download ZIP](https://github.com/khodingtech/Kivora/raw/refs/heads/main/downloads/Kivora-v0.1.1.zip) · [SHA-256](downloads/Kivora-v0.1.1.zip.sha256)
 
 [GitHub releases](https://github.com/khodingtech/Kivora/releases)
 
