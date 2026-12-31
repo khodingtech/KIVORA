@@ -20,11 +20,10 @@ static void floppy(int x,int y){
 static void scene(int setup,int remove,int ready,W *name,W *version,W *status){
  U accent=remove?rose:setup?aqua:lilac;
  tile(0,0,640,460,paper,0);tile(0,0,640,42,accent,0);
- tile(14,10,22,22,ink,0);fill(19,15,4,12,milk);
- for(int i=0;i<6;i++){fill(23+i,20-i,3,3,milk);fill(23+i,20+i,3,3,milk);}
+ brand(9,5,32);
  label(48,3,360,36,1,setup?(remove?L"Kivora / Uninstaller":L"Kivora / Setup"):L"Kivora / Builder");
  label(454,3,90,36,0,L"v0.1.1");
- folder(30,68,setup?rose:sun);
+ brand(26,51,78);
  label(116,55,500,40,2,done==2?L"Something went wrong":done?L"All done!":busy?(setup?(remove?L"Removing files":L"Installing files"):L"Building installer"):setup?(remove?L"Remove application":L"Install application"):L"Build an installer");
  label(117,94,505,26,3,setup?(remove?L"Installed files and shortcuts will be removed.":L"All users  /  Start menu + Desktop"):L"All files in the selected folder will be included.");
  label(28,137,390,24,0,L"APPLICATION");label(455,137,150,24,0,L"VERSION");

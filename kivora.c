@@ -310,6 +310,8 @@ static int start(){
  }
  instance=GetModuleHandleW(0);bg=CreateSolidBrush(rgb(paper));mint=CreateSolidBrush(rgb(milk));
  icon=LoadImageW(instance,1,1,32,32,0);
+ largeIcon=LoadImageW(instance,1,1,78,78,0);
+ CHECK(icon&&largeIcon);
  I wc[]={0,(I)proc,0,instance,icon,LoadCursorW(0,32512),bg,0,(I)L"Kivora"};
  CHECK(RegisterClassW(wc));
  title=face(30,700);font=face(18,600);soft=face(16,400);

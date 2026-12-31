@@ -1,7 +1,7 @@
-<p align="center"><img src="logo.png" width="156" alt="Kivora folded K"></p>
+<p align="center"><img src="logo.png" width="156" alt="Kivora retro folder"></p>
 <h1 align="center">Kivora</h1>
 <p align="center"><strong>One release folder. One Windows installer.</strong><br>Khoding Technologies · South Africa</p>
-<p align="center"><img src="https://img.shields.io/badge/Windows-x64-8175FA"> <img src="https://img.shields.io/badge/native-C-54FAB7"> <img src="https://img.shields.io/badge/0.1.1-preview-110441"></p>
+<p align="center"><img src="https://img.shields.io/badge/Windows-x64-BAA1EF"> <img src="https://img.shields.io/badge/native-C-62D8CE"> <img src="https://img.shields.io/badge/0.1.1-preview-251E32"></p>
 
 Kivora turns a self-contained Windows app folder into an offline setup EXE. The builder carries its own native setup wizard. No runtime download, cloud service or subscription is required.
 
@@ -46,6 +46,6 @@ Run **bash check.sh** and **python3 sample.py** from x86-64 Linux with GCC 12–
 
 ## Identity
 
-Midnight #110441 · Mint #54FAB7 · Periwinkle #8175FA. The folded K frames a downward arrow. Use logo.png for the project profile and icon.png for the executable.
+The Kivora folder pairs a bold K with a download arrow. The desktop palette uses plum ink #251E32, cream #FFF2CE, gold #FFCF57, lavender #BAA1EF and aqua #62D8CE. Use [Kivora.ico](Kivora.ico) for Windows shortcuts. The builder, generated installers and removal wizard share the same icon resource.
 
 Topics: windows, installer, win32, packaging, c, setup, lzms, khoding-technologies

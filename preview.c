@@ -1,8 +1,18 @@
+#include <stdlib.h>
 // Documentation backend. Render the same painting calls without Windows.
 #include <stdio.h>
 #include <wchar.h>
 typedef unsigned U;
 typedef wchar_t W;
+static void brand(int x,int y,int size){
+ printf("<image x='%d' y='%d' width='%d' height='%d' xlink:href='data:image/png;base64,",x,y,size,size);
+ FILE *f=fopen("out/icon.b64","r");
+ if(!f)exit(1);
+ int c;
+ while((c=fgetc(f))!=EOF)putchar(c);
+ fclose(f);
+ puts("'/>");
+}
 static U busy,phase=14,done;
 static void fill(int x,int y,int w,int h,U color){
  printf("<rect x='%d' y='%d' width='%d' height='%d' fill='#%06x'/>\n",x,y,w,h,color);
@@ -15,7 +25,7 @@ static void label(int x,int y,int w,int h,int style,W *text){
 }
 #include "retro.h"
 int main(void){
- puts("<svg xmlns='http://www.w3.org/2000/svg' width='704' height='1012' viewBox='0 0 704 1012'>");
+ puts("<svg xmlns:xlink='http://www.w3.org/1999/xlink' xmlns='http://www.w3.org/2000/svg' width='704' height='1012' viewBox='0 0 704 1012'>");
  fill(0,0,704,1012,0xe6ddff);
  for(int i=0;i<2;i++){
   printf("<g transform='translate(29 %d)'>\n",28+i*492);

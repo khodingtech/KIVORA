@@ -1,8 +1,13 @@
+static void brand(int,int,int);
 static void fill(int,int,int,int,U);
 static void label(int,int,int,int,int,W*);
 #include "retro.h"
 static I dc,mono,small,soft,exitKey,minKey,choose;
 static Path note;
+static I largeIcon;
+static void brand(int x,int y,int side){
+ DrawIconEx(dc,x,y,side==32?icon:largeIcon,side,side,0,0,3);
+}
 static U rgb(U c){return (c>>16)|(c&0xff00)|((c&255)<<16);}
 static void fill(int x,int y,int w,int h,U c){
  int rect[]={x,y,x+w,y+h};
