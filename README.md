@@ -15,6 +15,15 @@ The lavender builder packages an app. Teal setup installs it. Pink marks removal
 
 This illustration uses the shared drawing code and sample data. Native fonts and controls may vary. The Windows file picker and confirmation dialogs keep their system appearance.
 
+## Version history
+
+Project dates are retrospective. GitHub records publication times separately.
+
+- **V0.1.0 (25/12/25)** — Native Windows builder and offline installer.
+- **V0.1.1 (30/12/25)** — Retro desktop interface and new folder icon.
+
+[GitHub releases](https://github.com/khodingtech/Kivora/releases)
+
 ## Get the preview
 
 Open [Build and check](https://github.com/khodingtech/Kivora/actions/workflows/build.yml), choose a successful main run, and download **Kivora-x64** under Artifacts while signed in. This is a preview. Windows packaging checks do not test interactive installation or removal.
