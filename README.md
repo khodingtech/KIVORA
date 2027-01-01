@@ -79,3 +79,23 @@ Pause and cancel apply during transfer. Cancellation and handled failures attemp
 Local checks use Windows x64 cross-compilation and Linux host tests with file and API adapters. The test package uses Store. Windows-Check.ps1 is an optional non-installing check for Windows. It tests all three modes, verification and overwrite refusal. A successful packaging test does not verify UAC, the graphical wizard, shortcut creation, registry entries or reboot cleanup.
 
 To rebuild from the source archive on x86-64 Debian 13 install GCC 14, GNU binutils with i386pep support, libc6-dev, libssl-dev and Python 3. Run bash check.sh. OpenSSL is used by the Linux test harness only. Windows uses CNG. Run bash render.sh with Inkscape to regenerate the layout illustration. Run tests only in a fresh, dedicated workspace. No Git remote, publishing scripts or release workflows are required.
+
+<!-- KHODING-CORPORATE-FOOTER:BEGIN -->
+---
+
+<p align="center">
+  <a href="https://github.com/khodingtech"><img src="docs/brand/khoding-technologies.webp" width="320" alt="Khoding Technologies official corporate logo"></a>
+</p>
+
+<p align="center">
+  <strong>Khoding Technologies</strong><br>
+  South Africa
+</p>
+
+<p align="center">
+  <strong>Contact &amp; enquiries:</strong> <a href="https://github.com/khodingtech">@khodingtech on GitHub</a><br>
+  <a href="https://github.com/khodingtech?tab=repositories">Product portfolio</a> · <a href="LICENSE">MIT License</a>
+</p>
+
+<p align="center"><sub>Corporate identity: Khoding Technologies. The project is governed by its linked license; third-party materials retain their respective terms.</sub></p>
+<!-- KHODING-CORPORATE-FOOTER:END -->
