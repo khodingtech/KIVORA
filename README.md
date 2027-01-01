@@ -1,11 +1,35 @@
-<p align="center"><img src="logo.png" width="156" alt="Kivora retro folder"></p>
+<p align="center">
+  <img src="logo.png" width="144" alt="Kivora retro folder logo">
+</p>
+
 <h1 align="center">KIVORA</h1>
-<p align="center"><strong>One release folder. One Windows installer.</strong><br>Khoding Technologies · South Africa</p>
-<p align="center"><img src="https://img.shields.io/badge/Windows-x64-BAA1EF"> <img src="https://img.shields.io/badge/native-C-62D8CE"> <img src="https://img.shields.io/badge/0.1.3-licensing-251E32"></p>
+
+<p align="center">
+  <strong>One release folder. One Windows installer.</strong><br>
+  Khoding Technologies · South Africa
+</p>
+
+<p align="center">
+  <a href="https://github.com/khodingtech/KIVORA/releases/tag/v0.1.3"><img src="https://img.shields.io/badge/Version-0.1.3-8c6adb?style=flat-square" alt="Version: 0.1.3"></a>
+  <a href="#start-here"><img src="https://img.shields.io/badge/Windows-x64-baa1ef?style=flat-square" alt="Windows: x64"></a>
+  <a href="#verification"><img src="https://img.shields.io/badge/Native-C-62d8ce?style=flat-square" alt="Native: C"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2ea44f?style=flat-square" alt="License: MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/khodingtech/KIVORA/actions/workflows/build.yml"><img src="https://github.com/khodingtech/KIVORA/actions/workflows/build.yml/badge.svg?branch=main" alt="Build and check"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/khodingtech/KIVORA/releases/tag/v0.1.3"><strong>Download</strong></a> ·
+  <a href="#start-here">Start here</a> ·
+  <a href="LICENSING.md">Licensing guide</a> ·
+  <a href="#verification">Verification</a> ·
+  <a href="LICENSE">MIT license</a>
+</p>
 
 Kivora turns a self-contained Windows app folder into an offline setup EXE. The builder carries its own native setup wizard. No runtime download, cloud service or subscription is required.
 
-[![Build and check](https://github.com/khodingtech/KIVORA/actions/workflows/build.yml/badge.svg)](https://github.com/khodingtech/KIVORA/actions/workflows/build.yml)
 
 ## Studio 0.1.3 · Offline licensing
 
