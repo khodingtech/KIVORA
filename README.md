@@ -1,15 +1,15 @@
 <p align="center"><img src="logo.png" width="156" alt="Kivora retro folder"></p>
-<h1 align="center">Kivora</h1>
+<h1 align="center">KIVORA</h1>
 <p align="center"><strong>One release folder. One Windows installer.</strong><br>Khoding Technologies · South Africa</p>
 <p align="center"><img src="https://img.shields.io/badge/Windows-x64-BAA1EF"> <img src="https://img.shields.io/badge/native-C-62D8CE"> <img src="https://img.shields.io/badge/0.1.3-licensing-251E32"></p>
 
 Kivora turns a self-contained Windows app folder into an offline setup EXE. The builder carries its own native setup wizard. No runtime download, cloud service or subscription is required.
 
-[![Build and check](https://github.com/khodingtech/Kivora/actions/workflows/build.yml/badge.svg)](https://github.com/khodingtech/Kivora/actions/workflows/build.yml)
+[![Build and check](https://github.com/khodingtech/KIVORA/actions/workflows/build.yml/badge.svg)](https://github.com/khodingtech/KIVORA/actions/workflows/build.yml)
 
 ## Studio 0.1.3 · Offline licensing
 
-[Download for Windows x64](https://github.com/khodingtech/Kivora/releases/download/v0.1.3/Kivora-v0.1.3-x64.zip) · [Release notes](https://github.com/khodingtech/Kivora/releases/tag/v0.1.3) · [MIT licence](LICENSE)
+[Download for Windows x64](https://github.com/khodingtech/KIVORA/releases/download/v0.1.3/Kivora-v0.1.3-x64.zip) · [Release notes](https://github.com/khodingtech/KIVORA/releases/tag/v0.1.3) · [MIT licence](LICENSE)
 
 Issue signed serials for trials, fixed terms or lifetime access. The launcher checks activation offline. Integrate the application check to cover direct EXE launches. [Read the licensing guide](LICENSING.md).
 
